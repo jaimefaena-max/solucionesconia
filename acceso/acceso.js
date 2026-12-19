@@ -38,6 +38,16 @@
    */
   var RE_TENANT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+  /**
+   * Pestaña del portal que pedía el enlace (p. ej. «#pagos» del aviso por
+   * WhatsApp). Sin sesión, /vip/<slug>/#pagos redirige aquí y el navegador
+   * conserva el hash. Solo minúsculas: cualquier otra cosa se descarta y el
+   * cliente cae en el inicio de su portal.
+   */
+  function pestanaPedida() {
+    return /^#[a-z]+$/.test(window.location.hash) ? window.location.hash : '';
+  }
+
   function mostrarError(texto) {
     aviso.textContent = texto;
     aviso.classList.add('visible');
@@ -119,7 +129,7 @@
         }
         // `replace` y no `assign`: al pulsar «atrás» desde el portal el
         // usuario no debe volver a caer en el formulario de login.
-        window.location.replace('/vip/' + datos.tenantId + '/');
+        window.location.replace('/vip/' + datos.tenantId + '/' + pestanaPedida());
       })
       .catch(function () {
         ocupado(false);
