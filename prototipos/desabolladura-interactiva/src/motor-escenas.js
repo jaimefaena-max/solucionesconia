@@ -14,9 +14,7 @@ const ESCALONES = [
 ];
 let paso = memoria <= 2 ? 2 : nucleos <= 4 || memoria <= 4 ? 1 : 0;
 
-const vistas = new Set();
 const oyentes = new Set();
-let raf = 0, previo = 0, seguido = false;
 
 export const calidad = () => ({ paso, ...ESCALONES[paso] });
 /** ¿Se permite el movimiento que nadie pidió? (giros, flotación, bucles) */
@@ -33,48 +31,11 @@ export function densidad(w, h) {
   return Math.max(1, Math.min(devicePixelRatio || 1, ESCALONES[paso].dpr, porArea));
 }
 
-function agendar() { if (!raf) raf = requestAnimationFrame(tic); }
-
-function tic(ahora) {
-  raf = 0;
-  const dt = seguido ? ahora - previo : 1000 / 60;
-  if (seguido) medir(dt);
-  previo = ahora;
-  for (const v of vistas) {
-    if (!v.visible || !v.sucio) continue;
-    v.sucio = false;                            // antes de dibujar: «cuadro» puede volver a pedir
-    if (v.cuadro(Math.min(dt, 100), ahora) === true) v.sucio = true;
-  }
-  seguido = [...vistas].some(v => v.visible && v.sucio);
-  if (seguido) agendar();
-}
-
-/**
- * Registra una escena. «cuadro(dt, ahora)» dibuja y devuelve true si quiere otro cuadro.
- * Solo se llama con la escena a la vista y algo por dibujar.
- */
-export function registrar(el, cuadro) {
-  const v = { cuadro, visible: false, sucio: true };
-  const io = new IntersectionObserver(es => {
-    v.visible = es.at(-1).isIntersecting;
-    if (v.visible && v.sucio) agendar();
-  });
-  vistas.add(v);
-  io.observe(el);
-  return {
-    pedir() { v.sucio = true; if (v.visible) agendar(); },
-    soltar() { io.disconnect(); vistas.delete(v); },
-  };
-}
-
-function avisar() {
-  oyentes.forEach(fn => fn());
-  for (const v of vistas) v.sucio = true;
-  agendar();
-}
+function avisar() { oyentes.forEach(fn => fn()); }
 
 let muestras = [], anterior = 0, topeSistema = false;
-function medir(dt) {
+/** Tiempo entre dos cuadros 3D seguidos: si el equipo no da, baja la calidad. */
+export function medir(dt) {
   if (topeSistema || paso === ESCALONES.length - 1) return;
   muestras.push(dt);
   if (muestras.length < 40) return;
@@ -88,7 +49,7 @@ function medir(dt) {
 }
 
 reducido.addEventListener('change', avisar);
-document.addEventListener('visibilitychange', () => { seguido = false; muestras = []; });
+document.addEventListener('visibilitychange', () => { muestras = []; });
 
 /** Ejecuta «fn» una vez, con la página ya cargada, cuando «el» está por entrar en pantalla. */
 export function cuandoAcerque(el, fn, margen = '600px') {
@@ -116,22 +77,4 @@ export function arrastrar(el, alMover) {
     alMover(e.clientX - x); x = e.clientX;
   });
   for (const fin of ['pointerup', 'pointercancel']) el.addEventListener(fin, () => { x = null; });
-}
-
-const lienzos = new Map();
-/**
- * Dibujo 2D en caché: «dibujar(ctx, ancho, alto)» corre una sola vez por clave.
- * La clave incluye TODO lo que cambia el dibujo: texto, color, tamaño e idioma.
- */
-export function lienzoCacheado(clave, ancho, alto, dibujar, tope = 24) {
-  let c = lienzos.get(clave);
-  if (c) lienzos.delete(clave);                 // se reinserta al final: queda como el más reciente
-  else {
-    c = document.createElement('canvas');
-    c.width = ancho; c.height = alto;
-    dibujar(c.getContext('2d'), ancho, alto);
-  }
-  lienzos.set(clave, c);
-  if (lienzos.size > tope) lienzos.delete(lienzos.keys().next().value);
-  return c;
 }

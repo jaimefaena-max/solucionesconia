@@ -10,13 +10,16 @@ const opciones = new URLSearchParams(location.search);
 /** Cuadros 3D pedidos; lo lee el medidor (?medir). */
 export const cuenta = { cuadros: 0 };
 
+/** Corta el arranque en tareas cortas para que la página responda entre medio. */
+const respiro = () => new Promise(r => { setTimeout(r); });
+
 /** Monta un auto en su hueco cuando se acerca. Con ahorro de datos, sin WebGL o con ?3d=no queda el póster. */
 function auto3D(hueco, datos, giro, estados, alMontar) {
   cuandoAcerque(hueco, async () => {
     if (soloImagen() || opciones.get('3d') === 'no') return;
     try {
-      const [{ montar3D }, { crearAuto }] = await Promise.all([import('./lienzo-3d.js'), import('./escena-auto.ts')]);
-      alMontar(montar3D(hueco, r => crearAuto(r, { ...datos, estados, giro: () => { cuenta.cuadros++; return giro(); } })));
+      const { montar3D, puede3D } = await import('./lienzo-3d.js');
+      if (puede3D()) alMontar(montar3D(hueco, datos, () => ({ giro: giro(), estados: estados() }), () => { cuenta.cuadros++; }));
     } catch { /* sin red a mitad de camino: queda el póster */ }
   });
 }
@@ -60,6 +63,7 @@ $$('input[type=range]').forEach(barra => {
   });
 }
 
+await respiro();
 /* 2 · Pasos: pestañas con flechas del teclado */
 {
   const tabs = $$('.pasos-lista button'), paneles = $$('.pasos-detalle li');
@@ -81,6 +85,7 @@ $$('input[type=range]').forEach(barra => {
   elegir(0);
 }
 
+await respiro();
 /* 3 · Avance */
 {
   const hueco = $('#auto-avance'), barra = $('#avance-barra'), foto = $('#foto-avance');
@@ -106,6 +111,7 @@ $$('input[type=range]').forEach(barra => {
   mostrar();
 }
 
+await respiro();
 /* 5 · Costo por hora: misma fórmula que desabolladura/src/lib/costos.ts (calculoMes) */
 {
   const HORAS_SEMANA = 42, RECARGO = .12, OCUPACION = .8, SEMANAS_MES = 52 / 12;
@@ -122,6 +128,7 @@ $$('input[type=range]').forEach(barra => {
   calcular();
 }
 
+await respiro();
 /* 6 · Quién ve qué */
 $('.perfiles').addEventListener('change', e => { $('.ve-cuerpo').dataset.perfil = e.target.value; });
 

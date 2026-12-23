@@ -1,5 +1,7 @@
 @font-face {
-  font-family: Inter; font-weight: 400 800; font-display: swap;
+  font-family: Inter; font-weight: 400 800;
+  /* Con red lenta, la primera visita usa la letra de respaldo: cambiarla a mitad de carga bloqueaba 150 ms. */
+  font-display: optional;
   src: url('../../../assets/fonts/inter-latin.woff2') format('woff2');
 }
 /* Arial con las medidas de Inter: al llegar la fuente, el texto no salta. */
@@ -42,6 +44,8 @@ a { color: inherit; }
 section { padding: 40px 16px; }
 section > * { max-width: 1200px; margin-inline: auto; }
 .banda { background: var(--alta); }
+/* Lo que está lejos de la pantalla no se compone hasta acercarse: era la mitad del bloqueo al abrir. */
+main > section:not(.portada) { content-visibility: auto; contain-intrinsic-size: auto 720px; }
 .rotulo { color: var(--cian-claro); font-size: .875rem; font-weight: 600; }
 .bajada, section > p, .avance-texto p, .costo > div > p { color: var(--suave); }
 .nota { color: var(--suave); font-size: .875rem; }

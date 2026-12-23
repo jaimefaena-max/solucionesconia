@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildCar, paintFor, respiro } from './carModel';
-import { texturaCacheada } from './lienzo-3d.js';
 import type { Carroceria, EstadoPieza, Estados, PiezaId } from './tipos';
 
 const ACENTO = '#ff7a2f';   // naranja de la app: pieza por reparar
@@ -65,6 +64,19 @@ async function unir(grupo: THREE.Group) {
   return unido;
 }
 
+let texturaSombra: THREE.Texture | undefined;
+/** Sombra de contacto: se dibuja y se sube a la GPU una sola vez. */
+function sombra() {
+  if (texturaSombra) return texturaSombra;
+  const w = 256, c = new OffscreenCanvas(w, w), x = c.getContext('2d')!;
+  const g = x.createRadialGradient(w / 2, w / 2, 4, w / 2, w / 2, w / 2);
+  g.addColorStop(0, 'rgba(0,0,0,.92)'); g.addColorStop(.55, 'rgba(0,0,0,.66)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, w, w);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return (texturaSombra = t);
+}
+
 export async function crearAuto(renderer: THREE.WebGLRenderer, o: Opciones) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
@@ -77,13 +89,8 @@ export async function crearAuto(renderer: THREE.WebGLRenderer, o: Opciones) {
   await respiro();
   const grupo = await unir(auto.group);
   await respiro();
-  const sombra = texturaCacheada('sombra-contacto|256', 256, 256, (x: CanvasRenderingContext2D, w: number) => {
-    const g = x.createRadialGradient(w / 2, w / 2, 4, w / 2, w / 2, w / 2);
-    g.addColorStop(0, 'rgba(0,0,0,.92)'); g.addColorStop(.55, 'rgba(0,0,0,.66)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = g; x.fillRect(0, 0, w, w);
-  });
   const piso = new THREE.Mesh(new THREE.PlaneGeometry(auto.largo * 1.2, auto.largo * .7),
-    new THREE.MeshBasicMaterial({ map: sombra, transparent: true, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ map: sombra(), transparent: true, depthWrite: false }));
   piso.rotation.x = -Math.PI / 2; piso.position.y = .002;
   grupo.add(piso);
   scene.add(grupo);

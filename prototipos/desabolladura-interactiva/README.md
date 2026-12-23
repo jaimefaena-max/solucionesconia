@@ -21,23 +21,30 @@ npm run preview   # http://localhost:4180 y, en la misma red wifi, http://<IP de
 Los dos autos son el modelo **por piezas**, código propio copiado de `desabolladura/src/three/carModel.ts`.
 Si cambian colores, ángulos o encuadre, regenerar los pósters de `src/img/` con `herramientas/posters.html` (deja las cuatro imágenes en `window.posters`).
 
+## Cómo se mantiene ágil
+
+- **El 3D corre en un hilo aparte** (`src/taller-3d.js`, `OffscreenCanvas`): la página no espera a three.js ni a la GPU.
+- **Las secciones lejanas no se componen** hasta acercarse (`content-visibility`).
+- **Tipografía sin cambio a mitad de carga** (`font-display: optional`): con red lenta, la primera visita puede verse con la letra de respaldo.
+- En iPhone con iOS 16 o anterior queda la foto del auto en vez del 3D.
+
 ## Medido el 2026-12-23
 
-Chrome en el PC, celular emulado de 360 px, CPU frenada 4× y red de 1,6 Mbps. Mediana de 3 cargas.
+Chrome en el PC, celular emulado de 360 px, CPU frenada 4× y red de 1,6 Mbps. Mediana de 7 cargas alternadas.
 
 | Medida | Actual | Nueva | Límite |
 |---|---|---|---|
-| Texto o imagen principal visible (LCP) | 1,39 s | 1,11 s | 2,5 s ✅ |
+| Texto o imagen principal visible (LCP) | 1,35 s | 1,06 s | 2,5 s ✅ |
 | Saltos de contenido (CLS) | 0,001 | 0 | 0,1 ✅ |
-| Peso tras recorrerla entera | 500 KB | 386 KB | 2 MB ✅ |
-| Bloqueo al cargar (TBT) | 163 ms | **546 ms** | 200 ms ❌ |
-| Largo en el celular | 10.874 px | 5.553 px | — |
+| Bloqueo al cargar | 206 ms | **33 ms** (peor: 72) | 200 ms ✅ |
 
-- El bloqueo lo causa el arranque del 3D, unos 2,5 s después de abrir. Está repartido en partes; lo que queda es leer la librería. No se midió con Lighthouse.
+- El bloqueo suma lo que pasa de 50 ms en cada tarea larga, desde que se abre hasta 6,5 s después. Antes de estos cambios era 546 ms (mediana de 3). No se midió con Lighthouse.
 - También probado: un solo canvas, cero dibujos en 5 s de reposo, movimiento reducido, ahorro de datos (no baja el 3D), sin JavaScript, teclado, y sin desborde de 360 a 1920 px.
 - **Sin probar en un celular modesto** (3 a 4 GB). Solo se probó en uno de gama alta, ver abajo.
 
 ### Celular real: Xiaomi 11T Pro, Android 13 (2026-12-23)
+
+Probado **antes** de pasar el 3D a un hilo aparte; hay que repetir una pasada corta.
 
 | Prueba | Resultado | Cómo se sabe |
 |---|---|---|
@@ -50,7 +57,7 @@ Es un equipo de gama alta: este resultado no garantiza la fluidez en uno modesto
 
 ## Prueba en un Android real
 
-Mejor un equipo modesto (3 a 4 GB). Batería sobre 30 %, sin cargador, sin ahorro de energía, brillo a la mitad. Abrir en Chrome con `/?medir`.
+Mejor un equipo modesto (3 a 4 GB). Batería sobre 30 %, sin cargador, sin ahorro de energía, brillo a la mitad. Abrir en Chrome con `/?medir`. El recuadro también muestra el `bloqueo` acumulado: apenas aparece el auto, y sin tocar nada, debe estar bajo 200 ms.
 
 ### 1. Fluidez del scroll
 
