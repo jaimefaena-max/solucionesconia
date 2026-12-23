@@ -53,6 +53,7 @@ main > section:not(.portada) { content-visibility: auto; contain-intrinsic-size:
 .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--cian); color: var(--tinta-cian); font-weight: 700; text-decoration: none; touch-action: manipulation; }
 .boton.grande { min-height: 56px; font-size: 1.0625rem; }
 .enlace { display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; text-underline-offset: 4px; }
+.enlace.pegado { padding: 0; color: var(--cian-claro); }
 
 /* 3D: el póster está siempre debajo; el lienzo único se muda a la escena visible. */
 .hueco-3d { position: relative; aspect-ratio: 3 / 2; cursor: grab; touch-action: pan-y; user-select: none; }

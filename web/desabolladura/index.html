@@ -3,10 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Desabolladura Premium · prototipo interactivo</title>
+  <title>Desabolladura Premium — App para talleres de desabolladura y pintura | Soluciones con IA</title>
   <meta name="description" content="App para talleres de desabolladura y pintura: recepción con fotos, avance por pieza en 3D, repuestos, avisos al cliente y cobranza a compañías. Prueba la demo con datos de ejemplo.">
-  <!-- Prototipo: quitar al publicar y reponer canonical y Open Graph de la página actual. -->
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Soluciones con IA">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.solucionesconia.cl/desabolladura/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:title" content="Desabolladura Premium — App para talleres de desabolladura y pintura | Soluciones con IA">
+  <meta property="og:description" content="App para talleres de desabolladura y pintura: recepción con fotos, avance por pieza en 3D, repuestos, avisos al cliente y cobranza a compañías. Prueba la demo con datos de ejemplo.">
+  <meta property="og:url" content="https://www.solucionesconia.cl/desabolladura/">
+  <meta property="og:site_name" content="Soluciones con IA">
+  <meta property="og:image" content="https://www.solucionesconia.cl/assets/desabolladura/og-20261223.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Desabolladura Premium: un auto en 3D con el capot marcado por reparar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Desabolladura Premium — App para talleres de desabolladura y pintura | Soluciones con IA">
+  <meta name="twitter:description" content="App para talleres de desabolladura y pintura: recepción con fotos, avance por pieza en 3D, repuestos, avisos al cliente y cobranza a compañías. Prueba la demo con datos de ejemplo.">
+  <meta name="twitter:image" content="https://www.solucionesconia.cl/assets/desabolladura/og-20261223.jpg">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" vite-ignore>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.solucionesconia.cl/desabolladura/",
+        "url": "https://www.solucionesconia.cl/desabolladura/",
+        "name": "Desabolladura Premium — App para talleres de desabolladura y pintura | Soluciones con IA",
+        "description": "App para talleres de desabolladura y pintura: recepción con fotos, avance por pieza en 3D, repuestos, avisos al cliente y cobranza a compañías. Prueba la demo con datos de ejemplo.",
+        "inLanguage": "es-CL",
+        "primaryImageOfPage": "https://www.solucionesconia.cl/assets/desabolladura/og-20261223.jpg",
+        "about": {
+          "@id": "https://www.solucionesconia.cl/desabolladura/#servicio"
+        },
+        "breadcrumb": {
+          "@id": "https://www.solucionesconia.cl/desabolladura/#ruta"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.solucionesconia.cl/desabolladura/#servicio",
+        "name": "Desabolladura Premium",
+        "serviceType": "Software para talleres de desabolladura y pintura",
+        "description": "App para talleres de desabolladura y pintura: recepción con fotos, avance por pieza en 3D, repuestos, avisos al cliente y cobranza a compañías. Prueba la demo con datos de ejemplo.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Chile"
+        },
+        "provider": {
+          "@type": "ProfessionalService",
+          "name": "Soluciones con IA",
+          "url": "https://www.solucionesconia.cl/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.solucionesconia.cl/desabolladura/#ruta",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://www.solucionesconia.cl/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Desabolladura Premium",
+            "item": "https://www.solucionesconia.cl/desabolladura/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Autodestrucción de Service Workers: mismo bloque que la portada (index.html),
+       ver allí la explicación completa. Desregistra SW zombis y vacía Cache Storage;
+       recarga una sola vez y solo si la bandera quedó persistida. -->
+  <script>
+    (function () {
+      try {
+        var yaRecargado = false;
+        try { yaRecargado = sessionStorage.getItem('__sw_purge_reloaded') === '1'; } catch (e) { }
+        var controlaba = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+        if ('caches' in window) {
+          caches.keys().then(function (nombres) {
+            nombres.forEach(function (nombre) { caches.delete(nombre); });
+          }).catch(function () { });
+        }
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (reg) { reg.unregister(); });
+          }).catch(function () { });
+        }
+        if (controlaba && !yaRecargado) {
+          var persistida = false;
+          try {
+            sessionStorage.setItem('__sw_purge_reloaded', '1');
+            persistida = sessionStorage.getItem('__sw_purge_reloaded') === '1';
+          } catch (e) { }
+          if (persistida) { window.location.reload(); }
+        }
+      } catch (e) { /* la limpieza nunca debe romper el arranque */ }
+    })();
+  </script>
+
   <meta name="theme-color" content="#0f172a">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +119,7 @@
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="cabecera">
-    <a class="marca" href="https://www.solucionesconia.cl/" aria-label="Soluciones con IA, inicio">
+    <a class="marca" href="/" aria-label="Soluciones con IA, inicio">
       <img src="../../assets/premium/logo-icono-96.webp" alt="" width="94" height="96">
       <span>Soluciones con <b>IA</b></span>
     </a>
@@ -193,7 +296,7 @@
         <details><summary>¿Mis trabajadores ven los precios?</summary><p>No. Solo el administrador ve montos y valores.</p></details>
         <details><summary>¿Puedo usar mi logo y mis colores?</summary><p>Sí. Cada taller entra con su logo, su color y sus datos separados.</p></details>
         <details><summary>¿Qué pasa con lo que escribo en la demo?</summary><p>La demo usa datos ficticios y guarda todo solo en tu navegador. No ingreses datos reales. La versión para tu taller se implementa contigo.</p></details>
-        <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño de tu taller y de lo que haya que adaptar. Cuéntanos cómo trabajas y te armamos una propuesta.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño de tu taller y de lo que haya que adaptar. Cuéntanos cómo trabajas y te armamos una propuesta.</p><p><a class="enlace pegado" data-sofia href="mailto:contacto@solucionesconia.cl?subject=Quiero%20saber%20m%C3%A1s%20de%20Desabolladura%20Premium">Pedir una propuesta a Sofía</a></p></details>
       </div>
     </section>
 
@@ -207,8 +310,8 @@
   </main>
 
   <footer>
-    <p>Soluciones con IA · Santiago, Chile</p>
-    <p><a href="mailto:contacto@solucionesconia.cl">contacto@solucionesconia.cl</a><a href="https://www.solucionesconia.cl/privacidad/">Política de privacidad</a></p>
+    <p>© 2026 Soluciones con IA · Santiago, Chile</p>
+    <p><a href="mailto:contacto@solucionesconia.cl">contacto@solucionesconia.cl</a><a href="/privacidad/">Política de privacidad</a></p>
   </footer>
 
   <div class="barra-fija solo-js" id="barra-fija"><a class="boton cta-demo " href="https://taller.solucionesconia.cl/" target="_blank" rel="noopener" aria-label="Probar la demo de Desabolladura Premium (se abre en otra pestaña)">Probar la demo</a></div>

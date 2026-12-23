@@ -145,16 +145,29 @@ $('.perfiles').addEventListener('change', e => { $('.ve-cuerpo').dataset.perfil 
 
 /* Sofía se descarga solo al pedirla. Su API acepta únicamente el dominio real: fuera de él, el enlace abre el correo. */
 if (/(^|\.)solucionesconia\.cl$/.test(location.hostname)) {
-  $('[data-sofia]').addEventListener('click', e => {
+  let cargando = false;
+  const pedir = () => window.SolucionesconiaVendedorIA.open();
+  /** El chat escucha un instante después de cargar: se insiste hasta que avisa «sofia:abierto» (tope 5 s). */
+  const abrirAlEstarListo = siNoAbre => {
+    let intentos = 0;
+    const reloj = setInterval(() => {
+      if (++intentos > 50) { listo(); siNoAbre(); } else pedir();
+    }, 100);
+    const listo = () => { clearInterval(reloj); cargando = false; removeEventListener('sofia:abierto', listo); };
+    addEventListener('sofia:abierto', listo);
+  };
+  $$('[data-sofia]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    const a = e.currentTarget, abrir = () => window.SolucionesconiaVendedorIA.open();
-    if (window.SolucionesconiaVendedorIA) { abrir(); return; }
+    if (cargando) return;                         // doble toque: el widget se pide una sola vez
+    if (window.SolucionesconiaVendedorIA) { pedir(); return; }
+    cargando = true;
+    const correo = () => { cargando = false; location.href = a.href; };
     const s = document.createElement('script');
-    s.src = 'https://admin.solucionesconia.cl/widget/vendedor-ia-v17.js';
-    s.onload = () => { try { abrir(); } catch { location.href = a.href; } };
-    s.onerror = () => { location.href = a.href; };
+    s.src = 'https://admin.solucionesconia.cl/widget/vendedor-ia-v17.js?v=20261014-embudo';
+    s.onload = () => abrirAlEstarListo(correo);
+    s.onerror = () => { s.remove(); correo(); };
     document.body.append(s);
-  });
+  }));
 }
 
 if (opciones.has('medir')) import('./medidor.js');

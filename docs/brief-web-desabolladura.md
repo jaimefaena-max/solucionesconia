@@ -2,12 +2,12 @@
 titulo: Brief y guion — versión interactiva de /desabolladura/
 fecha: 2026-12-23
 skill: web-interactiva-agil (primer caso real)
-estado: aprobado por Jaime el 2026-12-23; prototipo en prototipos/desabolladura-interactiva/
+estado: aprobado por Jaime el 2026-12-23; reemplaza la página de venta ese mismo día. Código en web/desabolladura/
 ---
 
 # Brief: Desabolladura Premium
 
-Página que se rehace: `https://www.solucionesconia.cl/desabolladura/` (la actual **no se toca**).
+Página que se rehace: `https://www.solucionesconia.cl/desabolladura/` (reemplazada el 2026-12-23).
 Fuentes: **[P]** página actual `desabolladura/index.html` · **[E]** su plano `docs/specs/2026-11-25-pagina-desabolladura.md` · **[A]** repo de la app `desabolladura` · **[J]** decisión de Jaime.
 Estados: ✅ confirmado · 🟡 por confirmar, no se publica · ⛔ falta.
 
@@ -69,7 +69,7 @@ Falta:      Ver «Pendientes»
 | Campo | Respuesta | Fuente | Estado |
 |---|---|---|---|
 | 🔒 Repo y publicación | `solucionesconia`, a mano con `deploy.sh`. Un push **no** publica | `CLAUDE.md` | ✅ |
-| 🔒 Lugar del prototipo | `prototipos/desabolladura-interactiva/`, fuera de la lista `PUBLICAR` de `deploy.sh` | `deploy.sh:41` | ✅ |
+| 🔒 Lugar del prototipo | `web/desabolladura/`; compila a `desabolladura/`, que está en la lista `PUBLICAR` de `deploy.sh` | `deploy.sh:41` | ✅ |
 | CSP | `script-src 'self' 'unsafe-inline'`; `three` va servido desde el propio dominio | [E] | ✅ |
 | Datos personales | La página no pide ninguno. La calculadora corre en el navegador y no envía nada | Diseño | ✅ |
 | Rubro regulado | No. Se cita el plazo de 30 días de las facturas (Ley 19.983) | [A] `src/lib/cobranza.ts` | ✅ |
@@ -112,3 +112,13 @@ Ninguno bloquea el prototipo.
 | Dudas reales de los talleres | Se mantienen las seis actuales |
 | «Pagas cuando funciona» en esta página | No se incluye |
 | Cómo medir el resultado | Sin medición, igual que hoy |
+
+## Evidencia usada
+
+| Práctica | Caso | Solidez | En la página |
+|---|---|---|---|
+| Página rápida | [Rakuten 24](https://web.dev/case-studies/rakuten): +33 % de conversión | Prueba A/B | 3D en un hilo aparte; la foto se ve primero |
+| Botón fijo en el celular | [Zipify](https://zipify.com/mobile-sticky-button-split-test-results/): +9 % de pedidos | Prueba A/B publicada por el proveedor | «Probar la demo» siempre a mano |
+| Producto en 3D | [Rebecca Minkoff](https://www.shopify.com/case-studies/rebecca-minkoff): 27 % más probabilidad de compra entre quienes lo usan | Correlación, no prueba causa | Dos autos que se giran y cambian |
+
+Son resultados de otras empresas: no predicen el nuestro y no se citan en la página.

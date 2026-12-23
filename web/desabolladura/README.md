@@ -1,13 +1,13 @@
-# Desabolladura Premium · prototipo interactivo
+# Desabolladura Premium · página de venta interactiva
 
-Versión nueva de `/desabolladura/` con las 8 escenas del guion aprobado en [`docs/brief-web-desabolladura.md`](../../docs/brief-web-desabolladura.md). La página actual no cambia y esta carpeta **no se publica** (no está en `PUBLICAR` de `deploy.sh`).
+Código de `solucionesconia.cl/desabolladura/`, con las 8 escenas del guion aprobado en [`docs/brief-web-desabolladura.md`](../../docs/brief-web-desabolladura.md). `npm run build` compila a `desabolladura/` en la raíz del repo, que es lo que publica `deploy.sh`. **No editar `desabolladura/` a mano:** cambiar aquí, compilar y versionar las dos carpetas. Si cambia el nombre de algún archivo compilado, `deploy.sh` pedirá `--permitir-borrado` por el anterior.
 
 ## Verla
 
 ```bash
 npm install
 npm run build
-npm run preview   # http://localhost:4180 y, en la misma red wifi, http://<IP del PC>:4180
+npm run preview   # http://localhost:4180
 ```
 
 | Dirección | Para qué |
