@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Pósters del 3D</title>
+<!-- Solo en desarrollo: dibuja cada póster con la misma escena, encuadre y colores que el 3D vivo. -->
+<script type="module">
+  import { WebGLRenderer } from 'three';
+  import { crearAuto } from '../src/escena-auto.ts';
+  import { AVANCE, ETAPAS, PORTADA } from '../src/autos.js';
+  const r = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setSize(960, 640, false);
+  const foto = async (auto, estados) => {
+    const s = await crearAuto(r, { ...auto, giro: () => 0, estados: () => estados });
+    s.camera.aspect = 3 / 2; s.camera.updateProjectionMatrix(); s.ajustar(960, 640);
+    r.info.autoReset = true; r.render(s.scene, s.camera);
+    window.info = { dibujos: r.info.render.calls, triangulos: r.info.render.triangles };
+    const u = r.domElement.toDataURL('image/webp', .8); s.soltar(); return u;
+  };
+  window.posters = {
+    portada: await foto(PORTADA, { capot: 'pendiente' }),
+    recibido: await foto(AVANCE, ETAPAS[0].e), trabajo: await foto(AVANCE, ETAPAS[1].e), listo: await foto(AVANCE, ETAPAS[4].e),
+  };
+</script></html>
